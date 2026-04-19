@@ -1,0 +1,271 @@
+/* 全局移动端优化样式 */
+
+/* ===== 基础移动端优化 */
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+/* 防止长按选择 */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 移动端优化的字体 */
+input,
+textarea,
+button {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* 移动端触摸优化 */
+button,
+a,
+.identity-card,
+.quick-action-item {
+  touch-action: manipulation;
+}
+
+/* ===== 最小触控区域 */
+button,
+a,
+.identity-card,
+.quick-action-item {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* ===== 移动端字体优化 ===== */
+@media (max-width: 768px) {
+  /* 优化滚动条 */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+  }
+  
+  /* 优化输入框和按钮 */
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+  
+  /* 优化按钮高度 */
+  button {
+    min-height: 44px;
+    padding: 0 16px;
+  }
+  
+  /* 优化卡片间距 */
+  .card,
+  .stat-card {
+    padding: 16px;
+  }
+}
+
+/* ===== 超小屏幕优化 ===== */
+@media (max-width: 480px) {
+  /* 进一步优化字体大小 */
+  h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+  h3 { font-size: 18px; }
+  
+  /* 优化内边距 */
+  .container {
+    padding: 12px;
+  }
+  
+  /* 优化按钮 */
+  button {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
+
+/* ===== 横竖屏切换优化 */
+@media (orientation: portrait) {
+  /* 竖屏优化 */
+}
+
+@media (orientation: landscape) {
+  /* 横屏优化 */
+  .app-container {
+    max-width: 100% !important;
+  }
+}
+
+/* ===== 移动端表单优化 ===== */
+.form-item {
+  margin-bottom: 16px;
+}
+
+.form-item input,
+.form-item textarea,
+.form-item select {
+  font-size: 16px;
+  padding: 12px;
+  min-height: 44px;
+}
+
+/* ===== 移动端动画优化 */
+.identity-card {
+  transition: transform 0.2s ease;
+}
+
+.identity-card:active {
+  transform: scale(0.98);
+}
+
+/* ===== 图片响应式图片 */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ===== 移动端网格布局优化 ===== */
+.grid-container {
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  .grid-container {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ===== 移动端通用布局优化 ===== */
+@media (max-width: 768px) {
+  .dashboard,
+  .page-container {
+    padding: 12px;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px;
+  }
+  
+  .quick-actions-banner {
+    padding: 16px;
+  }
+  
+  .ant-modal {
+    width: 95% !important;
+    max-width: 95% !important;
+    margin: 10px auto !important;
+  }
+  
+  .ant-table-wrapper {
+    overflow-x: auto;
+  }
+  
+  .ant-form-item {
+    margin-bottom: 16px;
+  }
+  
+  .ant-space {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  h1, h2, h3 {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  
+  .long-text {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}
+
+/* ===== 移动端调试控制台优化 ===== */
+@media (max-width: 480px) {
+  .debug-console {
+    width: 240px;
+    bottom: 10px;
+    right: 10px;
+  }
+  
+  .debug-content {
+    padding: 12px;
+  }
+  
+  .device-buttons button {
+    padding: 8px;
+    font-size: 12px;
+  }
+}
+
+/* ===== 设备预览模式样式覆盖 - 平板端 ===== */
+.device-preview.device-tablet {
+  /* 平板端样式覆盖 */
+}
+
+.device-preview.device-tablet ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.device-preview.device-tablet ::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+.device-preview.device-tablet input,
+.device-preview.device-tablet textarea,
+.device-preview.device-tablet select {
+  font-size: 16px !important;
+}
+
+.device-preview.device-tablet button {
+  min-height: 44px;
+  padding: 0 16px;
+}
+
+/* ===== 设备预览模式样式覆盖 - 手机端 ===== */
+.device-preview.device-mobile {
+  /* 手机端样式覆盖 */
+}
+
+.device-preview.device-mobile ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.device-preview.device-mobile ::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+.device-preview.device-mobile input,
+.device-preview.device-mobile textarea,
+.device-preview.device-mobile select {
+  font-size: 16px !important;
+}
+
+.device-preview.device-mobile button {
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 16px;
+}
+
+.device-preview.device-mobile h1 { font-size: 24px; }
+.device-preview.device-mobile h2 { font-size: 20px; }
+.device-preview.device-mobile h3 { font-size: 18px; }
+
+.device-preview.device-mobile .container {
+  padding: 12px;
+}

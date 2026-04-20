@@ -4,7 +4,7 @@ import { resolve } from 'path'
 
 export default defineConfig({
   plugins: [vue()],
-  base: '/农链/',
+  base: '/agriculturechain/',
   resolve: {
     alias: {
       '@': resolve(__dirname, 'src')
